@@ -23,6 +23,9 @@ import ProductList from "./pages/ProductList";
 import ProductForm from "./pages/ProductForm";
 import ProductDetails from "./pages/ProductDetails";
 import ProductsBySeller from "./pages/ProductsBySeller";
+import OrderList from "./pages/OrderList";
+import OrderForm from "./pages/OrderForm";
+import OrderDetails from "./pages/OrderDetails";
 
 // Shared navigation for all marketplace modules.
 function Sidebar({ email, onLogout }) {
@@ -53,7 +56,7 @@ function Sidebar({ email, onLogout }) {
 
         <NavLink to="/customers">Customer profiles</NavLink>
         <NavLink to="/orders/new">Place an order</NavLink>
-        <NavLink to="/orders">Order history</NavLink>
+        <NavLink to="/orders" end>Order history</NavLink>
         <div className="nav-section">System monitoring</div>
         <NavLink to="/activity">API Activity</NavLink>
 
@@ -195,8 +198,9 @@ function Placeholder({ title }) {
 		  <Route path="/customers/:id" element={<CustomerDetails />} />
 
 		  {/* Order Management */}
-		  <Route path="/orders/new" element={<Placeholder title="Place an Order" />} />
-		  <Route path="/orders" element={<Placeholder title="Order History" />} />
+		  <Route path="/orders/new" element={<OrderForm />} />
+		  <Route path="/orders" element={<OrderList />} />
+		  <Route path="/orders/:id" element={<OrderDetails />} />
 
 		  {/* System Monitoring */}
 		  <Route path="/activity" element={<ApiActivity />} />

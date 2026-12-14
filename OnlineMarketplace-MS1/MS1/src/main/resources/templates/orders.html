@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<!--
+    COMP303 Group Project - Online Marketplace Management System (Group 3)
+    Author: Fatima Dabbous (301368242) - Role 4 (Orders), taken over from Ildaphonse Cornolius
+    Submission date: December 14, 2026
+
+    orders.html - Order history for every customer, filterable by
+    customer and status.
+-->
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Orders')}"></head>
+<body>
+<div class="app">
+    <aside th:replace="~{fragments/layout :: sidebar('orders')}"></aside>
+
+    <main class="main">
+        <header class="page-header">
+            <div>
+                <h1>Order history</h1>
+                <p>Every order placed on the marketplace, newest first.</p>
+            </div>
+            <a class="btn btn-primary" th:href="@{/orders/new}">Place an order</a>
+        </header>
+
+        <div class="alert alert-error" th:if="${errorMessage}" th:text="${errorMessage}"></div>
+
+        <div class="toolbar">
+            <form th:action="@{/orders}" method="get">
+                <div class="field">
+                    <label for="customerId">Customer</label>
+                    <select id="customerId" name="customerId">
+                        <option value="">All customers</option>
+                        <option th:each="c : ${customers}" th:value="${c.id}"
+                                th:text="${c.firstName + ' ' + c.lastName}"
+                                th:selected="${c.id == selectedCustomerId}"></option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label for="status">Status</label>
+                    <select id="status" name="status">
+                        <option value="">All statuses</option>
+                        <option th:each="st : ${statuses}" th:value="${st}"
+                                th:text="${#strings.capitalize(#strings.toLowerCase(st.name()))}"
+                                th:selected="${st == selectedStatus}"></option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-secondary">Filter</button>
+                <a class="btn btn-secondary" th:href="@{/orders}"
+                   th:if="${(selectedCustomerId != null and selectedCustomerId != '') or selectedStatus != null}">Clear</a>
+            </form>
+        </div>
+
+        <section class="panel panel-flush">
+            <div class="empty" th:if="${#lists.isEmpty(orders)}">
+                <h3>No orders yet</h3>
+                <p>Orders appear here once a customer places one.</p>
+                <a class="btn btn-primary" th:href="@{/orders/new}">Place an order</a>
+            </div>
+
+            <div class="table-wrap" th:unless="${#lists.isEmpty(orders)}">
+                <table class="data">
+                    <thead>
+                    <tr>
+                        <th>Order</th>
+                        <th>Customer</th>
+                        <th>Placed</th>
+                        <th class="num">Items</th>
+                        <th class="num">Total</th>
+                        <th>Status</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="order : ${orders}">
+                        <td>
+                            <a class="cell-strong" th:href="@{/orders/{id}(id=${order.id})}"
+                               th:text="${'#' + #strings.toUpperCase(#strings.substring(order.id, order.id.length() - 6))}">#ORDER</a>
+                        </td>
+                        <td th:text="${customerNames[order.customerId] != null} ? ${customerNames[order.customerId]} : 'Unknown customer'"></td>
+                        <td th:text="${order.orderDate != null} ? ${#temporals.format(order.orderDate, 'MMM d, yyyy h:mm a')} : ''"></td>
+                        <td class="num" th:text="${order.itemCount}"></td>
+                        <td class="num" th:text="${'$' + #numbers.formatDecimal(order.totalAmount, 1, 'COMMA', 2, 'POINT')}"></td>
+                        <td><span class="badge" th:classappend="'badge-' + ${order.status}"
+                                  th:text="${#strings.capitalize(#strings.toLowerCase(order.status.name()))}"></span></td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+</div>
+</body>
+</html>

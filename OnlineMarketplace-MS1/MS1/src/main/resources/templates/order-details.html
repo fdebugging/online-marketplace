@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<!--
+    COMP303 Group Project - Online Marketplace Management System (Group 3)
+    Author: Fatima Dabbous (301368242) - Role 4 (Orders), taken over from Ildaphonse Cornolius
+    Submission date: December 14, 2026
+
+    order-details.html - One order: its items and total, the customer,
+    the status timeline (innovation feature) and the actions to move it
+    forward, cancel it or change the address.
+-->
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Order')}"></head>
+<body>
+<div class="app">
+    <aside th:replace="~{fragments/layout :: sidebar('orders')}"></aside>
+
+    <main class="main" th:with="shortId=${'#' + #strings.toUpperCase(#strings.substring(order.id, order.id.length() - 6))}">
+        <div class="breadcrumb"><a th:href="@{/orders}">Orders</a> / <span th:text="${shortId}"></span></div>
+
+        <header class="page-header">
+            <div>
+                <h1 th:text="${'Order ' + shortId}">Order</h1>
+                <p>
+                    <a th:href="@{/orders(customerId=${order.customerId})}" th:text="${customerName}"></a>
+                    <span th:if="${order.orderDate != null}" th:text="${' · placed ' + #temporals.format(order.orderDate, 'MMM d, yyyy h:mm a')}"></span>
+                </p>
+            </div>
+            <div class="actions" th:if="${order.status.name() == 'DELIVERED' or order.status.name() == 'CANCELLED'}">
+                <form th:action="@{/orders/delete/{id}(id=${order.id})}" method="post" class="inline-form">
+                    <button type="submit" class="btn btn-danger"
+                            onclick="return confirm('Delete this order record? This can\'t be undone.')">Delete</button>
+                </form>
+            </div>
+        </header>
+
+        <div class="alert alert-success" th:if="${successMessage}" th:text="${successMessage}"></div>
+        <div class="alert alert-error" th:if="${errorMessage}" th:text="${errorMessage}"></div>
+
+        <div class="detail-grid">
+            <section class="panel panel-flush">
+                <div class="table-wrap">
+                    <table class="data">
+                        <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th class="num">Price</th>
+                            <th class="num">Qty</th>
+                            <th class="num">Line total</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="item : ${order.items}">
+                            <td><a class="cell-strong" th:href="@{/products/{id}(id=${item.productId})}" th:text="${item.productName}"></a></td>
+                            <td class="num" th:text="${'$' + #numbers.formatDecimal(item.unitPrice, 1, 'COMMA', 2, 'POINT')}"></td>
+                            <td class="num" th:text="${item.quantity}"></td>
+                            <td class="num" th:text="${'$' + #numbers.formatDecimal(item.lineTotal, 1, 'COMMA', 2, 'POINT')}"></td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="order-total">
+                    <span>Total</span>
+                    <span class="price" th:text="${'$' + #numbers.formatDecimal(order.totalAmount, 1, 'COMMA', 2, 'POINT')}"></span>
+                </div>
+                <dl class="facts order-facts">
+                    <dt>Status</dt>
+                    <dd><span class="badge" th:classappend="'badge-' + ${order.status}"
+                              th:text="${#strings.capitalize(#strings.toLowerCase(order.status.name()))}"></span></dd>
+                    <dt>Ship to</dt>
+                    <dd th:text="${order.shippingAddress}"></dd>
+                    <dt>Order ID</dt>
+                    <dd th:text="${order.id}"></dd>
+                </dl>
+            </section>
+
+            <aside class="panel">
+                <h2>Status</h2>
+
+                <form class="side-form" th:if="${!#lists.isEmpty(nextStatuses)}"
+                      th:action="@{/orders/{id}/status(id=${order.id})}" method="post">
+                    <button th:each="st : ${nextStatuses}" type="submit" name="status" th:value="${st}"
+                            class="btn btn-primary"
+                            th:text="${'Mark as ' + #strings.toLowerCase(st.name())}"></button>
+                </form>
+
+                <form class="side-form" th:if="${canCancel}"
+                      th:action="@{/orders/{id}/cancel(id=${order.id})}" method="post">
+                    <button type="submit" class="btn btn-danger"
+                            onclick="return confirm('Cancel this order? Its stock will be put back.')">Cancel order</button>
+                </form>
+
+                <p class="hint" th:if="${order.status.name() == 'DELIVERED'}">This order is complete.</p>
+                <p class="hint" th:if="${order.status.name() == 'CANCELLED'}">This order was cancelled and its stock was put back.</p>
+
+                <h2>Timeline</h2>
+                <ol class="timeline">
+                    <li th:each="change : ${order.statusHistory}"
+                        th:classappend="${change.status.name() == 'CANCELLED'} ? 'timeline-cancelled'">
+                        <strong th:text="${#strings.capitalize(#strings.toLowerCase(change.status.name()))}"></strong>
+                        <span th:text="${#temporals.format(change.changedAt, 'MMM d, h:mm a')}"></span>
+                    </li>
+                </ol>
+
+                <form class="side-form" th:if="${order.status.name() == 'PLACED'}"
+                      th:action="@{/orders/{id}/address(id=${order.id})}" method="post">
+                    <div class="field">
+                        <label for="shippingAddress">Change shipping address</label>
+                        <input type="text" id="shippingAddress" name="shippingAddress" th:value="${order.shippingAddress}" required>
+                    </div>
+                    <button type="submit" class="btn btn-secondary">Save address</button>
+                </form>
+            </aside>
+        </div>
+    </main>
+</div>
+</body>
+</html>

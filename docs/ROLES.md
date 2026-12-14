@@ -11,7 +11,9 @@ Each person owns one entity across every project, plus one shared job.
 | 1 – Seller + Eureka + Security | Farzana Happy | 301340971 | FHappy24 |
 | 2 – Product | Fatima Dabbous | 301368242 | fdebugging |
 | 3 – Customer + Project Setup | Shusant | 301195706 | shusant1 |
-| 4 – Order + Business Rules | Ildaphonse Cornolius | 300699371 | ilda.cornolius |
+| 4 – Order + Business Rules | Fatima Dabbous (taken over from Ildaphonse Cornolius, 300699371) | 301368242 | fdebugging |
+
+> **December 14 update:** the remaining unfinished work was taken over by Fatima Dabbous so the project could be submitted on time: all of Role 4 (Orders), the full group integration testing, merging the Postman tests and the final documentation review. Those items are marked *(Fatima)* below.
 
 ---
 
@@ -19,7 +21,7 @@ Each person owns one entity across every project, plus one shared job.
 
 **Eureka Server**
 - [x] Create the Eureka Server project with `@EnableEurekaServer`
-- [ ] Register MS1 and MS2 with it (MS1 done; MS2 not created yet)
+- [x] Register MS1 and MS2 with it
       
 **Microservice 1 – Seller**
 - [x] Seller entity: ID, seller name, business name, email, phone, business address, registration date, status (Active / Inactive)
@@ -123,7 +125,7 @@ Each person owns one entity across every project, plus one shared job.
 - [x] Postman Customer API collection (29 requests)
 - [x] Sample customers in local MongoDB
 - [x] End-to-end integration testing for Customer module
-- [ ] Merge everyone's Postman requests into one collection
+- [x] Merge everyone's Postman requests into one collection *(Fatima: `postman/Group3_Integration_Test.postman_collection.json`)*
 
 **Innovation feature**
 - [x] Automatic API request logging in MS2
@@ -133,43 +135,43 @@ Each person owns one entity across every project, plus one shared job.
 - [x] Request statistics, response times and status filters
 
 **Final responsibilities**
-- [ ] Full group integration testing
-- [ ] Final documentation review
+- [x] Full group integration testing *(Fatima: one end-to-end run through MS2 covering every role)*
+- [x] Final documentation review *(Fatima: README rewritten for the finished system)*
 - [ ] Individual reflection report
 - [ ] Presentation preparation
 
 ---
 
 
-## Role 4 – Order + Business Rules (Ildaphonse)
+## Role 4 – Order + Business Rules (Fatima, taken over from Ildaphonse)
 
 **Microservice 1 – Order**
-- [ ] Order entity: ID, customer ID, products and quantities, total amount, order date, shipping address, status (Placed / Processing / Shipped / Delivered / Cancelled)
-- [ ] Validation: required fields, quantities > 0
-- [ ] `OrderRepository` extending `ReactiveMongoRepository`, with `findByCustomerId`
-- [ ] `OrderService` returning `Mono` / `Flux`, with an error when an order isn't found
-- [ ] REST controller: GET all, GET by ID, GET by customer, place order, update, update status, cancel
-- [ ] Thymeleaf pages: place order (pick products and quantities), order details, customer order history, update status, cancel
+- [x] Order entity (`Order`, `OrderItem`, `OrderStatus`): ID, customer ID, products and quantities, total amount, order date, shipping address, status (Placed / Processing / Shipped / Delivered / Cancelled)
+- [x] Validation: required fields, quantities > 0
+- [x] `OrderRepository` extending `ReactiveMongoRepository`, with `findByCustomerIdOrderByOrderDateDesc`
+- [x] `OrderService` returning `Mono` / `Flux`, with an error when an order isn't found
+- [x] REST controller (`OrderController`): GET all, GET by ID, GET by customer, place order, update address, update status, cancel, delete
+- [x] Thymeleaf pages: place order (pick products and quantities), order details, customer order history, update status, cancel
 
 **Shared job: business rules from the spec**
-- [ ] Calculate the order total
-- [ ] Reduce product stock using Role 2's `decreaseStock()`
-- [ ] Reject the order if there isn't enough stock
-- [ ] Only allow Placed → Processing → Shipped → Delivered (plus Cancel), and reject invalid changes
+- [x] Calculate the order total
+- [x] Reduce product stock using Role 2's `decreaseStock()`
+- [x] Reject the order if there isn't enough stock
+- [x] Only allow Placed → Processing → Shipped → Delivered (plus Cancel), and reject invalid changes
 
 **Microservice 2 – Order endpoints**
-- [ ] `/api/orders` via WebClient: get all, get by ID, by customer, place, update, update status, cancel
+- [x] `/api/orders` via WebClient (`OrderGatewayController`, `OrderGatewayService`): get all, get by ID, by customer, place, update, update status, cancel, delete
 
 **React – Order pages**
-- [ ] Place-order page: choose products and quantities, show the total
-- [ ] Order details and customer order history
-- [ ] Update status and cancel buttons
+- [x] Place-order page: choose products and quantities, show the total
+- [x] Order details and customer order history
+- [x] Update status and cancel buttons
 
 **Testing and data**
-- [ ] Unit tests for the Order service, including low stock and invalid status changes
-- [ ] Postman requests for every order endpoint
-- [ ] Sample orders in MongoDB
-- [ ] One innovation feature (e.g. an order status timeline)
+- [x] Unit tests: `OrderServiceTest` (18), `OrderControllerTest` (10), MS2 `OrderGatewayServiceTest` (9)
+- [x] Postman requests for every order endpoint, in MS1 and through MS2 (`Group3_Role4_Order_Postman_Collection.json`)
+- [x] Sample orders in MongoDB (`OrderDataInitializer`)
+- [x] Innovation feature: order status timeline, recording every status change with its time, shown on the order details page
 
 ---
 

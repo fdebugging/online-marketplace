@@ -46,8 +46,8 @@
 
         <div class="nav-section">Customers and orders</div>
         <a th:href="@{/customers}" th:classappend="${active == 'customers'} ? 'active'">Customer profiles</a>
-        <a th:href="@{/orders/new}" th:classappend="${active == 'place-order'} ? 'active'">Place an order <span class="soon">Soon</span></a>
-        <a th:href="@{/orders}" th:classappend="${active == 'orders'} ? 'active'">Order history <span class="soon">Soon</span></a>
+        <a th:href="@{/orders/new}" th:classappend="${active == 'place-order'} ? 'active'">Place an order</a>
+        <a th:href="@{/orders}" th:classappend="${active == 'orders'} ? 'active'">Order history</a>
     </nav>
 
     <div class="sidebar-footer">

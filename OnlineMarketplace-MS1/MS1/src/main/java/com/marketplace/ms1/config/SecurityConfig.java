@@ -49,6 +49,9 @@ public class SecurityConfig {
                      // CUSTOMERS (Role 3): ADMIN manages customer profiles.
                         .pathMatchers("/api/customers/**").hasRole("ADMIN")
                         .pathMatchers("/customers/**").hasRole("ADMIN")
+
+                        // ORDERS (Role 4): ADMIN manages orders; CUSTOMER accounts may place and view them
+                        .pathMatchers("/api/orders/**", "/orders/**").hasAnyRole("ADMIN", "CUSTOMER")
                         
                         // All other requests require authentication
                         .anyExchange().authenticated()

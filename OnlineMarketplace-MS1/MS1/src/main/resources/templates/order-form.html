@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<!--
+    COMP303 Group Project - Online Marketplace Management System (Group 3)
+    Author: Fatima Dabbous (301368242) - Role 4 (Orders), taken over from Ildaphonse Cornolius
+    Submission date: December 14, 2026
+
+    order-form.html - Place an order: choose a customer and a quantity
+    for each product. The total updates as quantities change.
+-->
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Place an order')}"></head>
+<body>
+<div class="app">
+    <aside th:replace="~{fragments/layout :: sidebar('place-order')}"></aside>
+
+    <main class="main">
+        <div class="breadcrumb"><a th:href="@{/orders}">Orders</a> / Place an order</div>
+
+        <header class="page-header">
+            <div>
+                <h1>Place an order</h1>
+                <p>Stock is checked for every product. If anything is short, nothing is ordered.</p>
+            </div>
+        </header>
+
+        <div class="alert alert-error" th:if="${errorMessage}" th:text="${errorMessage}"></div>
+
+        <form th:action="@{/orders/place}" method="post">
+            <section class="panel">
+                <div class="form-grid">
+                    <div class="field">
+                        <label for="customerId">Customer</label>
+                        <select id="customerId" name="customerId" required>
+                            <option value="">Choose a customer</option>
+                            <option th:each="c : ${customers}" th:value="${c.id}"
+                                    th:text="${c.firstName + ' ' + c.lastName + ' (' + c.email + ')'}"
+                                    th:selected="${c.id == selectedCustomerId}"></option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="shippingAddress">Shipping address <span class="hint">(optional)</span></label>
+                        <input type="text" id="shippingAddress" name="shippingAddress" th:value="${shippingAddress}"
+                               placeholder="Leave empty to use the customer's address">
+                    </div>
+                </div>
+            </section>
+
+            <section class="panel panel-flush">
+                <div class="empty" th:if="${#lists.isEmpty(products)}">
+                    <h3>No products to order</h3>
+                    <p>Add products first, then come back to place an order.</p>
+                </div>
+                <div class="table-wrap" th:unless="${#lists.isEmpty(products)}">
+                    <table class="data">
+                        <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th class="num">Price</th>
+                            <th class="num">In stock</th>
+                            <th class="num">Quantity</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="p : ${products}">
+                            <td>
+                                <span class="cell-strong" th:text="${p.name}"></span>
+                                <span class="cell-sub" th:text="${p.category != null} ? ${#strings.capitalize(#strings.toLowerCase(p.category.name()))} : ''"></span>
+                            </td>
+                            <td class="num" th:text="${'$' + #numbers.formatDecimal(p.price, 1, 'COMMA', 2, 'POINT')}"></td>
+                            <td class="num" th:text="${p.quantity}"></td>
+                            <td class="num">
+                                <input class="qty-input" type="number" min="0" step="1"
+                                       th:name="${'qty_' + p.id}"
+                                       th:value="${quantities[p.id] != null} ? ${quantities[p.id]} : 0"
+                                       th:attr="data-price=${p.price},aria-label=${'Quantity of ' + p.name}">
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <div class="form-actions order-summary">
+                <div>Total: <strong id="orderTotal">$0.00</strong></div>
+                <button type="submit" class="btn btn-primary">Place order</button>
+                <a class="btn btn-secondary" th:href="@{/orders}">Cancel</a>
+            </div>
+        </form>
+    </main>
+</div>
+
+<script>
+    // Shows the running total as quantities change (the server still works out the real total).
+    (function () {
+        var inputs = document.querySelectorAll('.qty-input');
+        var totalEl = document.getElementById('orderTotal');
+        function update() {
+            var total = 0;
+            inputs.forEach(function (input) {
+                var qty = parseInt(input.value, 10) || 0;
+                total += qty * parseFloat(input.dataset.price || 0);
+            });
+            totalEl.textContent = '$' + total.toFixed(2);
+        }
+        inputs.forEach(function (input) { input.addEventListener('input', update); });
+        update();
+    })();
+</script>
+</body>
+</html>

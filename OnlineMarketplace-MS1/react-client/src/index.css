@@ -484,3 +484,25 @@ dl.facts dd { font-variant-numeric: tabular-nums; }
 @media (prefers-reduced-motion: reduce) {
     * { transition: none !important; }
 }
+/* ---------- Orders (Role 4) ---------- */
+.badge-PLACED { background: var(--tag-tint); color: #8a6100; }
+.badge-PROCESSING { background: #e7f0fb; color: #1d4f8f; }
+.badge-SHIPPED { background: #ece9fb; color: #4b3a9c; }
+.badge-DELIVERED { background: var(--green-tint); color: var(--green-dark); }
+.badge-CANCELLED { background: #eceff3; color: #5b6678; }
+
+.qty-input { width: 5.5rem; text-align: right; }
+.order-summary { align-items: center; gap: 1rem; }
+.order-summary strong { font-family: var(--font-display); font-size: 1.25rem; }
+.order-total { display: flex; justify-content: space-between; align-items: baseline;
+               padding: 1rem 1.25rem; border-top: 1px solid var(--line); }
+.order-facts { padding: 0 1.25rem 1.25rem; }
+
+/* Status timeline: innovation feature */
+.timeline { list-style: none; margin: 0.5rem 0 1.5rem; padding: 0 0 0 1.25rem; border-left: 2px solid var(--line); }
+.timeline li { position: relative; padding: 0 0 0.9rem; display: flex; flex-direction: column; }
+.timeline li::before { content: ""; position: absolute; left: -1.25rem; top: 0.3rem; margin-left: -6px;
+                       width: 10px; height: 10px; border-radius: 50%; background: var(--green); }
+.timeline li.timeline-cancelled::before { background: var(--brick); }
+.timeline li span { color: var(--muted); font-size: 0.87rem; }
+.side-form .btn + .btn { margin-left: 8px; }

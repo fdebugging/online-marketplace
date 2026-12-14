@@ -185,8 +185,7 @@ class CustomerControllerTest {
                 .expectStatus().isBadRequest()
                 .expectBody()
                 .jsonPath("$.phone")
-                .isEqualTo("Enter a valid phone number");
-    }
+                .isEqualTo("Enter a 10-digit phone number, e.g. 416-555-0123");    }
 
     // Test 8: Reject a duplicate email.
     @Test

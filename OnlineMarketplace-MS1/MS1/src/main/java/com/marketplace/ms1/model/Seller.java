@@ -28,8 +28,9 @@ public class Seller {
 
     @NotBlank(message = "Phone number is required")
     @Pattern(
-        regexp = "^[0-9+()\\- ]{7,20}$",
-        message = "Enter a valid phone number"
+        // 10-digit North American number, optionally with +1 and spaces, dashes, dots or brackets
+        regexp = "^(\\+?1[ .-]?)?\\(?[0-9]{3}\\)?[ .-]?[0-9]{3}[ .-]?[0-9]{4}$",
+        message = "Enter a 10-digit phone number, e.g. 416-555-0123"
     )
     private String phone;
 
