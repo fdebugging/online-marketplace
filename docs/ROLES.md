@@ -134,16 +134,11 @@ Each person owns one entity across every project, plus one shared job.
 - [x] React API Activity Dashboard
 - [x] Request statistics, response times and status filters
 
-**Final responsibilities**
-- [x] Full group integration testing *(Fatima: one end-to-end run through MS2 covering every role)*
-- [x] Final documentation review *(Fatima: README rewritten for the finished system)*
-- [ ] Individual reflection report
-- [ ] Presentation preparation
 
 ---
 
 
-## Role 4 – Order + Business Rules (Fatima, taken over from Ildaphonse)
+## Role 4 – Order + Business Rules (Fatima)
 
 **Microservice 1 – Order**
 - [x] Order entity (`Order`, `OrderItem`, `OrderStatus`): ID, customer ID, products and quantities, total amount, order date, shipping address, status (Placed / Processing / Shipped / Delivered / Cancelled)
@@ -172,6 +167,10 @@ Each person owns one entity across every project, plus one shared job.
 - [x] Postman requests for every order endpoint, in MS1 and through MS2 (`Group3_Role4_Order_Postman_Collection.json`)
 - [x] Sample orders in MongoDB (`OrderDataInitializer`)
 - [x] Innovation feature: order status timeline, recording every status change with its time, shown on the order details page
+
+**Final responsibilities**
+- [x] Full group integration testing *(Fatima: one end-to-end run through MS2 covering every role)*
+- [x] Final documentation review *(Fatima: README rewritten for the finished system)*
 
 ---
 
